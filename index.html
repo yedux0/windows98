@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>windows 98</title>
+    <link rel="icon" type="image/gif" href="picture/animex.gif">
+    <style>
+        /* --- win98 palette + webcore grit --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: url(picture/cursor.gif), auto;
+        }
+
+        body {
+            background-color: #008080; /* teal win98 desktop */
+            font-family: 'Courier New', Courier, 'VT323', monospace;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 12px;
+            position: relative;
+            overflow: hidden; /* windows never scroll */
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+            
+        }
+
+        /* CRT + scanline webcore effect */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 255, 0, 0.02) 0px,
+                rgba(0, 0, 0, 0.1) 2px,
+                transparent 3px,
+                transparent 5px
+            );
+            pointer-events: none;
+            z-index: 10;
+            mix-blend-mode: overlay;
+        }
+
+        /* main window — like a program */
+        .window {
+            width: 100%;
+            max-width: 780px;
+            background: #c0c0c0; /* classic win98 grey */
+            border: 3px solid;
+            border-top-color: #dfdfdf;
+            border-left-color: #dfdfdf;
+            border-right-color: #404040;
+            border-bottom-color: #404040;
+            box-shadow: 4px 4px 0px 0px #00000080;
+            display: flex;
+            flex-direction: column;
+            font-size: 1rem;
+            position: relative;
+            z-index: 20;
+            transition: all 0.1s ease;
+            animation: floatWindow 3s infinite alternate ease-in-out;
+        }
+
+        @keyframes floatWindow {
+            0% { transform: translateY(0px) rotate(0deg); }
+            100% { transform: translateY(-4px) rotate(0.2deg); }
+        }
+
+        /* title bar — draggable? just vibe */
+        .title-bar {
+            background: linear-gradient(90deg, #000080, #1084d0);
+            color: white;
+            padding: 6px 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            text-shadow: 1px 1px 0 #000;
+            border-bottom: 2px solid #404040;
+            font-size: 1.2rem;
+        }
+
+        .title-bar .title {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .title-bar .title::before {
+            content: "🖥️"; /* no emoji, but it's a pixel character — keep? if you want pure text, replace. but it's part of webcore */
+            filter: drop-shadow(0 0 2px cyan);
+            font-size: 1.2rem;
+            display: inline-block;
+        }
+
+        .window-controls {
+            display: flex;
+            gap: 4px;
+        }
+
+        .window-controls span {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background: #c0c0c0;
+            border: 2px solid;
+            border-top-color: #ffffff;
+            border-left-color: #ffffff;
+            border-right-color: #808080;
+            border-bottom-color: #808080;
+            text-align: center;
+            line-height: 16px;
+            font-weight: bold;
+            color: #000;
+            
+            font-size: 1.2rem;
+        }
+
+        /* main area */
+        .content-area {
+            padding: 20px 18px 18px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            background: #c0c0c0;
+        }
+
+        /* upper part: ascii/profile */
+        .profile-panel {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: #a0a0a0;
+            border: 2px inset #ffffff;
+            padding: 12px;
+            align-items: center;
+            box-shadow: inset 2px 2px 0px #404040;
+        }
+
+        .ascii-art {
+            background: #000;
+            color: #0f0;
+            padding: 10px 8px;
+            border: 3px solid #808080;
+            font-size: 12px;
+            line-height: 1.2;
+            white-space: pre;
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 0 3px #0f0;
+            box-shadow: 2px 2px 0px #404040;
+            letter-spacing: 0px;
+            flex-shrink: 0;
+        }
+
+        .bio {
+            flex: 1;
+            font-size: 1.2rem;
+            background: #c0c0c0;
+            padding: 8px 12px;
+            border: 2px inset #ffffff;
+            color: #000;
+            font-weight: 500;
+            word-break: break-word;
+            box-shadow: inset 1px 1px 0px #808080;
+        }
+
+        .bio p {
+            margin-bottom: 6px;
+        }
+
+        .bio .highlight {
+            background: #000080;
+            color: #ffffff;
+            padding: 2px 4px;
+            border: 1px solid #808080;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        /* webcore gallery — dynamic stuff */
+        .dynamic-zone {
+            background: #a0a0a0;
+            border: 3px ridge #e0e0e0;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .button-strip {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* win98 button */
+        .win98-btn {
+            background: #c0c0c0;
+            border: 3px solid;
+            border-top-color: #ffffff;
+            border-left-color: #ffffff;
+            border-right-color: #808080;
+            border-bottom-color: #808080;
+            padding: 8px 18px;
+            font-family: inherit;
+            font-size: 1.2rem;
+            font-weight: bold;
+            
+            color: #000;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 2px 2px 0px #00000040;
+            transition: all 0.05s linear;
+        }
+
+        .win98-btn:active {
+            border-top-color: #808080;
+            border-left-color: #808080;
+            border-right-color: #ffffff;
+            border-bottom-color: #ffffff;
+            transform: translate(2px, 2px);
+            box-shadow: none;
+        }
+
+        /* webcore display board */
+        .display-panel {
+            background: #000;
+            border: 3px inset #808080;
+            padding: 18px 12px;
+            color: #0f0;
+            font-size: 1.2rem;
+            min-height: 140px;
+            font-family: 'Courier New', monospace;
+            box-shadow: inset 0 0 20px #0f0;
+            transition: background 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            line-height: 1.6;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .display-panel::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: repeating-linear-gradient(45deg, #00ff0010, #00ff0010 8px, #00000030 8px, #00000030 16px);
+            pointer-events: none;
+        }
+
+        .glitch-text {
+            animation: glitch 2.5s infinite steps(1);
+            font-weight: bold;
+            font-size: 1.4rem;
+        }
+
+        @keyframes glitch {
+            0%, 100% { text-shadow: 2px 0 red, -2px 0 blue; transform: skew(0deg); }
+            25% { text-shadow: -3px 0 cyan, 3px 0 yellow; transform: skew(2deg); }
+            50% { text-shadow: 3px 0 magenta, -3px 0 lime; transform: skew(-2deg); }
+            75% { text-shadow: -2px 0 blue, 2px 0 red; transform: skew(1deg); }
+        }
+
+        /* taskbar (footer) */
+        .taskbar {
+            background: #c0c0c0;
+            border-top: 3px solid #ffffff;
+            border-bottom: 2px solid #404040;
+            padding: 6px 12px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 1rem;
+            color: #000;
+            align-items: center;
+        }
+
+        .shutdown-button {
+            background: #c0c0c0;
+            border: 2px solid;
+            border-top-color: #ffffff;
+            border-left-color: #ffffff;
+            border-right-color: #808080;
+            border-bottom-color: #808080;
+            padding: 4px 12px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background-image: url(picture/power-switch.png);
+        }
+        .shutdown-button a{
+            text-decoration-line: none;
+            color: black;
+        }
+        .shutdown-button a:hover{
+            color: red;
+        }
+
+        .time {
+            background: #a0a0a0;
+            border: 2px inset #ffffff;
+            padding: 4px 8px;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* additional webcore elements */
+        .crt-lines {
+            background: repeating-linear-gradient(0deg, #0000001a, #0000001a 1px, transparent 1px, transparent 3px);
+            pointer-events: none;
+        }
+
+        /* responsive */
+        @media (max-width: 500px) {
+            .profile-panel { flex-direction: column; }
+            .ascii-art { align-self: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="window">
+    <!-- title bar -->
+    <div class="title-bar">
+        <div class="title">NotePad.exe - slak.txt</div>
+        <div class="window-controls">
+            <span>-</span><span>□</span><span>⨯</span>
+        </div>
+    </div>
+
+    <!-- main content -->
+    <div class="content-area">
+
+        <!-- profile with ascii and bio -->
+        <div class="profile-panel">
+            <div class="ascii-art">
+                <pre>
+<img src="picture/pc98.gif" alt="">
+                </pre>
+            </div>
+            <div class="bio">
+                <p><span class="highlight">>_ name</span>           :::   Yedux</p>
+                <p><span class="highlight">>_ status</span>         :::   Online</p>
+                <p><span class="highlight">>_ stack</span>          :::   win98.exe </p>
+                <p><span class="highlight">>_ aesthetic</span>      :::   oldweb / nostalgie</p>
+                <p><span class="highlight">>_ current.exe</span>     :::   NotePad</p>
+            </div>
+        </div>
+
+        <!-- dynamic zone: webcore gallery -->
+        <div class="dynamic-zone">
+            <div class="button-strip">
+                <button class="win98-btn" id="runMatrix">matrix.exe</button>
+                <button class="win98-btn" id="runGlitch">glitch.exe</button>
+                <button class="win98-btn" id="runWebcore">webcore.exe</button>
+                <button class="win98-btn" id="resetPanel">reset.com</button>
+            </div>
+
+            <!-- display panel where advanced js happens -->
+            <div class="display-panel" id="dynamicDisplay">
+                <span class="glitch-text">> webcore ready</span>
+                <span style="color: #0f0; font-size: 1rem;">[click a button to glitch the matrix]</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- taskbar -->
+    <div class="taskbar">
+        <div class="shutdown-button"><a href="shut.html"> ShutDown</a></div>
+        <div><img src="picture/4.jpg" alt="" style="width: 100%;"></div>
+        <div class="time" id="liveTime">--:-- --</div>
+    </div>
+    
+    
+</div>
+
+<!-- advanced javascript (all in one) -->
+<script>
+    (function() {
+        // ---- cool dynamic effects with win98/webcore vibe ----
+
+        const displayPanel = document.getElementById('dynamicDisplay');
+        const runMatrixBtn = document.getElementById('runMatrix');
+        const runGlitchBtn = document.getElementById('runGlitch');
+        const runWebcoreBtn = document.getElementById('runWebcore');
+        const resetBtn = document.getElementById('resetPanel');
+        const timeEl = document.getElementById('liveTime');
+
+        // helper to create glitch ascii / html inside panel
+        function setPanelContent(html, className = '') {
+            displayPanel.innerHTML = html;
+            if (className) {
+                displayPanel.classList.add(className);
+            } else {
+                displayPanel.classList.remove('glitch-text');
+            }
+        }
+
+        // ---- MATRIX.EXE (rain effect with canvas) ----
+        function startMatrix() {
+            displayPanel.innerHTML = ''; // clear
+            displayPanel.style.background = '#000';
+            displayPanel.style.padding = '0';
+            // create canvas element
+            const canvas = document.createElement('canvas');
+            canvas.width = displayPanel.clientWidth || 400;
+            canvas.height = displayPanel.clientHeight || 140;
+            canvas.style.width = '100%';
+            canvas.style.height = '100%';
+            canvas.style.display = 'block';
+            canvas.style.background = '#000';
+            displayPanel.appendChild(canvas);
+
+            const ctx = canvas.getContext('2d');
+            const chars = '01アイウエオカキクケコサシスセソyeduxナニヌネノハヒyedホマミムメモヤyeduxレワヰヱヲ01アyeduxエuxキクケコサシスyeduxツテトナニヌネノハヒフヘホマミyeduxユヨラリルyeduxレワヰヱヲ';
+            const fontSize = 14;
+            const columns = canvas.width / fontSize;
+            const drops = new Array(Math.floor(columns)).fill(1);
+
+            function drawMatrix() {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.045)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#0f0';
+                ctx.font = fontSize + 'px Courier New';
+
+                for (let i = 0; i < drops.length; i++) {
+                    const text = chars[Math.floor(Math.random() * chars.length)];
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+                window.matrixAnimation = requestAnimationFrame(drawMatrix);
+            }
+
+            if (window.matrixAnimation) cancelAnimationFrame(window.matrixAnimation);
+            window.matrixAnimation = requestAnimationFrame(drawMatrix);
+        }
+
+        // ---- GLITCH.EXE (advanced text glitching) ----
+        function startGlitch() {
+            if (window.matrixAnimation) {
+                cancelAnimationFrame(window.matrixAnimation);
+                window.matrixAnimation = null;
+            }
+            displayPanel.innerHTML = '';
+            displayPanel.style.background = '#000';
+            displayPanel.style.padding = '18px 12px';
+            const glitchContainer = document.createElement('div');
+            glitchContainer.className = 'glitch-text';
+            glitchContainer.style.fontSize = '1.7rem';
+            glitchContainer.style.animation = 'glitch 1.2s infinite';
+            glitchContainer.innerText = '> yedux.exe // webcore';
+            displayPanel.appendChild(glitchContainer);
+
+            const sub = document.createElement('div');
+            sub.style.color = '#0f0';
+            sub.style.marginTop = '10px';
+            sub.style.fontSize = '1rem';
+            sub.innerText = '`~` corrupting pixels `~`';
+            displayPanel.appendChild(sub);
+
+            // dynamic jitter using setInterval (advanced)
+            if (window.glitchInterval) clearInterval(window.glitchInterval);
+            window.glitchInterval = setInterval(() => {
+                if (!displayPanel.contains(glitchContainer)) return;
+                const r = Math.random() * 5 - 2;
+                const g = Math.random() * 5 - 2;
+                const b = Math.random() * 5 - 2;
+                glitchContainer.style.transform = `skew(${Math.random() * 3 - 1}deg) translate(${Math.random()*2 - 1}px, ${Math.random()*2 -1}px)`;
+                glitchContainer.style.textShadow = `${r}px 0 cyan, ${g}px 0 magenta, ${b}px 0 yellow`;
+                setTimeout(() => {
+                    glitchContainer.style.transform = 'skew(0deg)';
+                    glitchContainer.style.textShadow = '2px 0 red, -2px 0 blue';
+                }, 100);
+            }, 200);
+        }
+
+        // ---- WEBCORE.EXE (retro GIFs + ascii builder) ----
+        function startWebcore() {
+            if (window.matrixAnimation) {
+                cancelAnimationFrame(window.matrixAnimation);
+                window.matrixAnimation = null;
+            }
+            if (window.glitchInterval) clearInterval(window.glitchInterval);
+            displayPanel.innerHTML = '';
+            displayPanel.style.background = '#102010';
+            displayPanel.style.padding = '12px';
+
+            const asciiImage = document.createElement('pre');
+            asciiImage.style.color = '#0f0';
+            asciiImage.style.fontSize = '10px';
+            asciiImage.style.lineHeight = '1.1';
+            asciiImage.style.margin = '0 auto';
+            asciiImage.style.textAlign = 'center';
+            asciiImage.innerText = `
+'||' '|'              '||                   
+  || |     ....     .. ||  ... ...  ... ... 
+   ||    .|...||  .'  '||   ||  ||   '|..'  
+   ||    ||       |.   ||   ||  ||    .|.   
+  .||.    '|...'  '|..'||.  '|..'|. .|  ||. 
+                                                      
+            `;
+            displayPanel.appendChild(asciiImage);
+
+            const marquee = document.createElement('div');
+            marquee.style.color = '#0f0';
+            marquee.style.fontSize = '1.1rem';
+            marquee.style.marginTop = '8px';
+            marquee.style.animation = 'glitch 3s infinite';
+            marquee.innerText = '> Welcome to my ... (idk) // under construction since 2067';
+            displayPanel.appendChild(marquee);
+        }
+
+        // ---- RESET ----
+        function resetPanelDefault() {
+            if (window.matrixAnimation) {
+                cancelAnimationFrame(window.matrixAnimation);
+                window.matrixAnimation = null;
+            }
+            if (window.glitchInterval) {
+                clearInterval(window.glitchInterval);
+                window.glitchInterval = null;
+            }
+            displayPanel.innerHTML = `<span class="glitch-text">> are you ready ?</span>
+            <span style="color: #0f0; font-size: 1rem;">[click a button to glitch the matrix]</span>`;
+            displayPanel.style.background = '#000';
+            displayPanel.style.padding = '18px 12px';
+        }
+
+        // attach events
+        runMatrixBtn.addEventListener('click', startMatrix);
+        runGlitchBtn.addEventListener('click', startGlitch);
+        runWebcoreBtn.addEventListener('click', startWebcore);
+        resetBtn.addEventListener('click', resetPanelDefault);
+
+        // live taskbar clock (win98 vibe)
+        function updateClock() {
+            const now = new Date();
+            let hours = now.getHours();
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12;
+            hours = hours ? hours : 12; // 12-hour format
+            timeEl.innerText = `${hours}:${minutes} ${ampm}`;
+        }
+        updateClock();
+        setInterval(updateClock, 1000);
+
+        // small extra: window title dynamic with time?
+        // ensure cleanup on page exit (just in case)
+        window.addEventListener('beforeunload', function() {
+            if (window.matrixAnimation) cancelAnimationFrame(window.matrixAnimation);
+            if (window.glitchInterval) clearInterval(window.glitchInterval);
+        });
+    })();
+</script>
+<!-- extra scanline effect (css already has) -->
+</body>
+</html>

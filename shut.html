@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>win98 shutdown icon (standalone)</title>
+    <style>
+        /* --- pure icon — no extra UI, just that retro button --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #008080; /* classic teal desktop */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Courier New', Courier, monospace;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+            margin: 0;
+            padding: 16px;
+        }
+
+        /* ----- the icon – exactly as requested: shutdown button with win98 vibe ----- */
+        .win98-shutdown-icon {
+            background: #c0c0c0;                     /* retro grey */
+            border-width: 4px;
+            border-style: solid;
+            border-top-color: #ffffff;
+            border-left-color: #ffffff;
+            border-right-color: #404040;
+            border-bottom-color: #404040;
+            box-shadow: 4px 4px 0px 0px rgba(0,0,0,0.5);
+            display: inline-flex;                     /* shrink-wrap content */
+            align-items: center;
+            justify-content: center;
+            padding: 12px 28px;                       /* chunky like old toolbar */
+            gap: 10px;
+            text-decoration: none;
+            cursor: default;
+            transition: none;
+            max-width: fit-content;
+        }
+
+        /* the actual shutdown emblem (computer + power) */
+        .icon-graphic {
+            width: 40px;
+            height: 40px;
+            background: #a0a0a0;
+            border-width: 2px;
+            border-style: solid;
+            border-color: #404040 #d4d4d4 #d4d4d4 #404040; /* inset bevel */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: inset 1px 1px 0px #202020;
+        }
+
+        /* tiny retro pc shape */
+        .retro-pc {
+            width: 28px;
+            height: 22px;
+            background: #8a8a8a;
+            border-width: 2px;
+            border-style: solid;
+            border-color: #e0e0e0 #505050 #505050 #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .crt-screen {
+            width: 18px;
+            height: 12px;
+            background: #0a4b6e;
+            border: 1px solid #202020;
+            margin-top: 3px;
+            box-shadow: inset 0 0 0 1px #6eb3d4;
+        }
+
+        .power-led {
+            width: 6px;
+            height: 6px;
+            background: #e05050;
+            border-radius: 50%;
+            border: 1px solid #202020;
+            position: absolute;
+            bottom: 2px;
+            right: 3px;
+            box-shadow: 0 0 0 1px #c0c0c0;
+        }
+
+        /* text label — pure win98 system font */
+        .shutdown-text {
+            font-size: 32px;
+            font-weight: bold;
+            color: #000000;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'MS Sans Serif', 'Segoe UI', 'Courier New', monospace;
+            text-shadow: 2px 2px 0 #ffffff80;  /* subtle emboss */
+            line-height: 1;
+            margin-top: 4px;
+        }
+
+        /* make it feel like a real shutdown button from old taskbar */
+        .win98-shutdown-icon:active {
+            border-top-color: #404040;
+            border-left-color: #404040;
+            border-right-color: #ffffff;
+            border-bottom-color: #ffffff;
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px 0px #00000080;
+        }
+
+        /* optional link inside – but we keep it as a pure icon,
+           if you want it to link wrap it in <a> externally */
+        .win98-shutdown-icon a {
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* for standalone use (no <a> wrapper) */
+        .pure-icon {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* just for demo context – label "click me" is not part of icon, only surrounding */
+        .demo-note {
+            position: fixed;
+            bottom: 12px;
+            color: white;
+            font-family: 'Courier New';
+            background: #000080;
+            padding: 6px 12px;
+            border: 3px solid #c0c0c0;
+            text-align: center;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+        }
+        .demo-note a {
+            color: #ffff00;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 
+        █▀▀ █▀▀█ █░░█ █▀▀ █▀▀█ █▀▀▄ █▀▀ 
+        █░░ █▄▄▀ █▀▀█ █▀▀ █▄▄▀ █░░█ ▀▀█ 
+        ▀▀▀ ▀░▀▀ ▀░░▀ ▀▀▀ ▀░▀▀ ▀▀▀░ ▀▀▀ 
+        standalone shutdown icon – pure win98 vibe
+    -->
+
+    <!-- 
+        THIS is the exact shutdown icon you asked for.
+        No extra window, no taskbar — just the button + icon.
+        It looks exactly like the one from your original page,
+        but isolated and refined.
+    -->
+
+    <!-- version 1: clickable via Google (like your snippet) but keeps icon style -->
+    <div class="win98-shutdown-icon" style="margin-bottom: 40px;">
+        <a href="meme.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: black;">
+            <span class="shutdown-text">Are You Sure?!</span>
+        </a>
+    </div>
+
+    
+
+    <!-- tiny demo hint (not part of icon) -->
+    <div class="demo-note">
+        Copyright © 2026 All rights reserved - ByYedux
+    </div>
+
+</body>
+</html>
